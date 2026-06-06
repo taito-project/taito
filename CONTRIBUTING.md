@@ -1,4 +1,4 @@
-# Contributing to taito CLI
+# Contributing to taito
 
 First, thank you for your interest in contributing! taito is an open-source project, and we welcome contributions—whether they be bug reports, feature requests, documentation improvements, or code pull requests.
 
@@ -28,7 +28,7 @@ taito is written in [Go](https://golang.org/). To contribute code, you'll need a
 ### Building the CLI
 You can compile the CLI into a binary for testing your changes locally:
 ```bash
-go build -o taito main.go
+go build -o taito .
 ```
 
 ### Running Tests
@@ -41,9 +41,9 @@ go test ./...
 If you use [`just`](https://github.com/casey/just), you can also run the common development tasks through the project `justfile`:
 ```bash
 just test
+just lint
 just complexity
-just complexity-over 15
-just review
+just complexity threshold=15
 ```
 
 ### Code Style
@@ -52,7 +52,7 @@ We follow standard Go conventions. Please format your code before committing:
 go fmt ./...
 ```
 You can also use tools like `golangci-lint` to ensure your code is clean and idiomatic.
-For maintainability reviews, `just complexity` and `just complexity-over 15` use `gocognit` to highlight the most cognitively complex functions first.
+For maintainability reviews, `just complexity` uses `gocognit` to highlight the most cognitively complex functions first.
 
 ## Submitting Pull Requests
 
@@ -73,7 +73,7 @@ For maintainability reviews, `just complexity` and `just complexity-over 15` use
 
 ## Issues and Feature Requests
 
-If you don't want to write code but have ideas or found a bug, please [open an issue](https://github.com/taito-project/taito-cli/issues) (or the corresponding link for your repository).
+If you don't want to write code but have ideas or found a bug, please [open an issue](https://github.com/taito-project/taito/issues).
 * **Bug Reports**: Include steps to reproduce, the expected behavior, and what actually happened. Mention your OS and taito version.
 * **Feature Requests**: Describe the feature, why you need it, and how it should work.
 

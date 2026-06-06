@@ -1,0 +1,7 @@
+# Pin golangci-lint v2 defaults for local/CI parity (see .github/workflows/go-test.yml).
+# yaml-language-server: $schema=https://golangci-lint.run/jsonschema/golangci.v2.2.json
+---
+version: "2"
+
+run:
+  timeout: 5m

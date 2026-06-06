@@ -18,7 +18,7 @@ type configKey struct{}
 var rootCmd = &cobra.Command{
 	Use:   "taito",
 	Short: "A beautiful and powerful CLI for Taito",
-	Long:  `taito is a terminal application install and update agent skills and bundles`,
+	Long:  `taito is a terminal application to install and update agent skills and bundles`,
 	PersistentPreRun: func(cmd *cobra.Command, args []string) {
 		// Load user configuration from the platform-appropriate config directory.
 		// A missing config file is fine — defaults are used.

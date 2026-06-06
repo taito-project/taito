@@ -10,6 +10,12 @@
       <a href="https://taito-project.eu/documentation/commands">
          <img src=https://img.shields.io/badge/DOCUMENTATION-taito--project.eu-e59442 alt="documentation">
       </a>
+      <br />
+      <a href="https://securityscorecards.dev/viewer/?uri=github.com/taito-project/taito"><img src="https://api.securityscorecards.dev/projects/github.com/taito-project/taito/badge" alt="OpenSSF Scorecard"></a>
+      <a href="https://github.com/taito-project/taito/actions/workflows/go-test.yml"><img src="https://github.com/taito-project/taito/actions/workflows/go-test.yml/badge.svg" alt="CI"></a>
+      <a href="https://github.com/taito-project/taito/actions/workflows/preflight.yaml"><img src="https://github.com/taito-project/taito/actions/workflows/preflight.yaml/badge.svg" alt="Preflight"></a>
+      <a href="https://github.com/taito-project/taito/actions/workflows/codeql.yaml"><img src="https://github.com/taito-project/taito/actions/workflows/codeql.yaml/badge.svg" alt="CodeQL"></a>
+      <a href="https://github.com/taito-project/taito/releases"><img src="https://img.shields.io/github/v/release/taito-project/taito?label=release" alt="Release"></a>
 </div>
 
 `taito` is a packaging manager for AI skills/agents.
