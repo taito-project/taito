@@ -15,8 +15,11 @@ fmt:
 lint:
     golangci-lint run ./...
 
-test:
+  test:
     go test ./...
+
+vulncheck:
+    go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...
 
 complexity threshold="15":
     go run github.com/uudashr/gocognit/cmd/gocognit@latest -over {{threshold}} .

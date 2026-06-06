@@ -42,6 +42,7 @@ If you use [`just`](https://github.com/casey/just), you can also run the common 
 ```bash
 just test
 just lint
+just vulncheck
 just complexity
 just complexity threshold=15
 ```

@@ -57,6 +57,7 @@ Prefer tagged GitHub Release assets over unverified copies.
 ## Static analysis and scanning
 
 - **golangci-lint** — every push/PR (`.github/workflows/go-test.yml`)
+- **govulncheck** — known Go CVEs in imported packages, every push/PR (`.github/workflows/go-test.yml` job **vulncheck**)
 - **CodeQL** — Go SAST on push/PR and weekly (`.github/workflows/codeql.yaml`)
 - **OpenSSF Scorecard** — weekly analysis (`.github/workflows/scorecard.yaml`)
 - **Dependabot** — dependency and GitHub Actions updates (`.github/dependabot.yml`)
@@ -67,6 +68,7 @@ Run locally:
 ```bash
 go test ./...
 golangci-lint run ./...
+just vulncheck
 go test -run=^$ -fuzz=FuzzParseSemver -fuzztime=10s ./internal/update/...
 ```
 
