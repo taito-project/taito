@@ -15,6 +15,7 @@
       <a href="https://github.com/taito-project/taito/actions/workflows/go-test.yml"><img src="https://github.com/taito-project/taito/actions/workflows/go-test.yml/badge.svg" alt="CI"></a>
       <a href="https://github.com/taito-project/taito/actions/workflows/preflight.yaml"><img src="https://github.com/taito-project/taito/actions/workflows/preflight.yaml/badge.svg" alt="Preflight"></a>
       <a href="https://github.com/taito-project/taito/actions/workflows/codeql.yaml"><img src="https://github.com/taito-project/taito/actions/workflows/codeql.yaml/badge.svg" alt="CodeQL"></a>
+      <a href="https://github.com/taito-project/taito/actions/workflows/fuzz.yaml"><img src="https://github.com/taito-project/taito/actions/workflows/fuzz.yaml/badge.svg" alt="Fuzz"></a>
       <a href="https://github.com/taito-project/taito/releases"><img src="https://img.shields.io/github/v/release/taito-project/taito?label=release" alt="Release"></a>
 </div>
 
