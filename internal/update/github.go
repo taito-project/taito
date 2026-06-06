@@ -65,7 +65,7 @@ func CheckGitHub(owner, repo, currentVersion string) (*GitHubCheckResult, error)
 
 	// Current version is a commit SHA.
 	if len(tags) > 0 {
-		return checkGitHubSHA(tags[0], tagNames, currentVersion)
+		return checkGitHubSHA(tags, tagNames, currentVersion)
 	}
 
 	// No tags at all — check latest commit on default branch.
@@ -86,19 +86,30 @@ func checkGitHubSemver(currentSV Semver, tagNames []string) (*GitHubCheckResult,
 	}, nil
 }
 
-func checkGitHubSHA(latestTag gitHubTag, tagNames []string, currentVersion string) (*GitHubCheckResult, error) {
+func checkGitHubSHA(tags []gitHubTag, tagNames []string, currentVersion string) (*GitHubCheckResult, error) {
 	if latest, found := LatestSemverTag(tagNames); found {
+		latestSHA := shortenSHA(tagCommitSHA(tags, latest.Original))
 		return &GitHubCheckResult{
 			LatestVersion: latest.Original,
-			HasUpdate:     true,
+			HasUpdate:     latestSHA != shortenSHA(currentVersion),
 		}, nil
 	}
 
-	latestSHA := shortenSHA(latestTag.Commit.SHA)
+	latestSHA := shortenSHA(tags[0].Commit.SHA)
 	return &GitHubCheckResult{
 		LatestVersion: latestSHA,
-		HasUpdate:     latestSHA != currentVersion,
+		HasUpdate:     latestSHA != shortenSHA(currentVersion),
 	}, nil
+}
+
+// tagCommitSHA returns the commit SHA for a tag name, or empty if not found.
+func tagCommitSHA(tags []gitHubTag, name string) string {
+	for _, t := range tags {
+		if t.Name == name {
+			return t.Commit.SHA
+		}
+	}
+	return ""
 }
 
 func checkGitHubNoTags(owner, repo, currentVersion string) (*GitHubCheckResult, error) {
