@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Run tests
+        run: go test ./...
+
+      - name: Set up just
+        uses: extractions/setup-just@v4
+
+      - name: Install nfpm
+        run: go install github.com/goreleaser/nfpm/v2/cmd/nfpm@latest
+
+      - name: Set npm package version from tag
+        working-directory: packaging/taito
+        run: npm version "${TAG#v}" --no-git-tag-version --allow-same-version
+
+      - name: Build binaries and packages
+        run: just package
+        env:
+          VERSION: ${{ github.ref_name }}
+
+      - name: Create GitHub release
+        run: gh release create "$TAG" packaging/target/* --title "$TAG" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          registry-url: https://registry.npmjs.org
+
+      - name: Publish to npm
+        if: env.NODE_AUTH_TOKEN != ''
+        working-directory: packaging/taito
+        run: npm publish --access public
