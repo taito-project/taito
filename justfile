@@ -1,6 +1,6 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-version := "v0.34.1"
+version := env_var_or_default("VERSION", "v0.0.0-dev")
 ldflags  := "-s -w -X github.com/taito-project/taito/cmd.Version=" + version
 
 default:
@@ -46,4 +46,4 @@ package: clean
     rm -f ./packaging/nfpm-rendered.yaml
 
     # Generate checksums
-    cd packaging/target && sha256sum * > checksum.txt
+    cd packaging/target && sha256sum * > checksums.txt

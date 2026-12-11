@@ -133,3 +133,16 @@ To add a new feature or command to the CLI, follow these steps:
 4. **Implement Core Logic:** Place the actual heavy lifting in an appropriate package under `internal/`.
 5. **Add UI Integration (Optional):** If the command should also be accessible via the interactive Bubble Tea interface, update `ui/model.go` to handle the new state, and add corresponding views in the `ui/` package.
 6. **Write Tests:** Add a `_test.go` file for both the Cobra command parser (`cmd/newcmd_test.go`) and the underlying logic (`internal/...`).
+
+## Releasing
+
+Releases are cut by pushing a version tag; the version is taken from the tag, so nothing needs to be edited beforehand.
+
+```bash
+git tag v0.36.0
+git push origin v0.36.0
+```
+
+The `Release` workflow (`.github/workflows/release.yml`) runs the tests, builds the binaries and the rpm/apk/deb packages with `just package`, and creates a GitHub Release with the artifacts and `checksums.txt`. If an `NPM_TOKEN` repository secret is set, it also publishes `@taito-project-eu/taito` to npm.
+
+To build the packages locally, run `VERSION=v0.36.0 just package`.
