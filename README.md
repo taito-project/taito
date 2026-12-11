@@ -2,7 +2,7 @@
     <img src=https://raw.githubusercontent.com/taito-project/.github/main/assets/header.png alt="taito project logo">
 </div>
 <div align=center>
-      <img src=https://img.shields.io/badge/go-1.25.8-e59442 alt="goversion">
+      <img src=https://img.shields.io/badge/go-1.26.0-e59442 alt="goversion">
       <img src=https://img.shields.io/badge/LICENSE-MIT-e59442 alt="license">
       <a href="https://taito-project.eu">
          <img src=https://img.shields.io/badge/WEBSITE-taito--project.eu-e59442 alt="website">
