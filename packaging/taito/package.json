@@ -1,0 +1,13 @@
+{
+  "name": "@taito-project-eu/taito",
+  "version": "0.34.1",
+  "description": "taito CLI - a oci package manager for AI SKILLs/Agents",
+  "author": "taito Project Team",
+  "bin": {
+    "taito": "bin/taito.js"
+  },
+  "files": [
+    "bin/",
+    "binaries/"
+  ]
+}
