@@ -7,7 +7,7 @@ First, thank you for your interest in contributing! taito is an open-source proj
 taito is written in [Go](https://golang.org/). To contribute code, you'll need a basic Go development environment.
 
 ### Prerequisites
-* Go 1.25 or higher
+* Go 1.26 or higher
 * `git`
 
 ### Setting up your environment
