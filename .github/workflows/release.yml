@@ -32,7 +32,9 @@ jobs:
         uses: extractions/setup-just@v4
 
       - name: Install nfpm
-        run: go install github.com/goreleaser/nfpm/v2/cmd/nfpm@latest
+        run: |
+          curl -fsSL https://github.com/goreleaser/nfpm/releases/download/v2.49.1/nfpm_2.49.1_Linux_x86_64.tar.gz \
+            | sudo tar -xz -C /usr/local/bin nfpm
 
       - name: Set npm package version from tag
         working-directory: packaging/taito
